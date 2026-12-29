@@ -1,0 +1,34 @@
+[package]
+name = "wuwa-mod-manager"
+version = "2.0.0"
+description = "鸣潮 WWMI Mod 管理器（重构版）"
+authors = ["WuWaModMgr"]
+edition = "2021"
+
+[lib]
+name = "wuwa_mod_manager_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "socks", "gzip", "deflate"] }
+futures-util = "0.3"
+regex = "1"
+walkdir = "2"
+imagesize = "0.13"
+trash = "5"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+sysinfo = "0.32"
+urlencoding = "2"
+thiserror = "2"
+dirs = "5"
